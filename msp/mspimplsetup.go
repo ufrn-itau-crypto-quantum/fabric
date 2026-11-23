@@ -670,7 +670,7 @@ func (msp *bccspmsp) setupV142(conf *m.FabricMSPConfig) error {
 }
 
 func (msp *bccspmsp) setupV3(conf *m.FabricMSPConfig) error {
-	// Enables the pkixext algorithms (Composite ML-DSA, SLH-DSA) before preSetupV142, which
+	// Enables the pkixext algorithms (Composite ML-DSA, SLH-DSA, Falcon) before preSetupV142, which
 	// validates the CA chains.
 	msp.extSupported = true
 

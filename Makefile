@@ -85,6 +85,9 @@ GO_TAGS ?=
 # Image that provides the Go toolchain to the image builds, see images/peer/Dockerfile.
 GO_IMAGE ?= golang:$(GO_VER)
 
+# liboqs-go resolves liboqs through the pkg-config file liboqs-go.pc, which it does not install.
+export PKG_CONFIG_PATH := $(CURDIR)/scripts/pkgconfig$(if $(PKG_CONFIG_PATH),:$(PKG_CONFIG_PATH))
+
 RELEASE_EXES = orderer $(TOOLS_EXES)
 RELEASE_IMAGES = baseos ccenv orderer peer
 RELEASE_PLATFORMS = darwin-amd64 darwin-arm64 linux-amd64 linux-arm64 windows-amd64

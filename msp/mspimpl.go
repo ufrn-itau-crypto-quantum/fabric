@@ -106,8 +106,8 @@ type bccspmsp struct {
 	// key sign and verify with that key instead of the one in the SubjectPublicKeyInfo
 	hybridSignatures bool
 
-	// extSupported enables the algorithms registered in pkixext, Composite ML-DSA and SLH-DSA, from
-	// MSP v3 on. extIdentity holds the certificates of msp.opts and extTLS those of the TLS CAs.
+	// extSupported enables the algorithms registered in pkixext, Composite ML-DSA, SLH-DSA and
+	// Falcon, from MSP v3 on. extIdentity holds the certificates of msp.opts and extTLS those of the TLS CAs.
 	extSupported bool
 	extIdentity  extVerifyCerts
 	extTLS       extVerifyCerts
