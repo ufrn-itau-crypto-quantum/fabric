@@ -84,6 +84,8 @@ GO_VER := $(strip $(GO_VER:go=))
 GO_TAGS ?=
 # Image that provides the Go toolchain to the image builds, see images/peer/Dockerfile.
 GO_IMAGE ?= golang:$(GO_VER)
+# Image that provides liboqs to the image builds, see images/peer/Dockerfile.
+LIBOQS_IMAGE ?= liboqs:0.16.0
 
 # liboqs-go resolves liboqs through the pkg-config file liboqs-go.pc, which it does not install.
 export PKG_CONFIG_PATH := $(CURDIR)/scripts/pkgconfig$(if $(PKG_CONFIG_PATH),:$(PKG_CONFIG_PATH))
@@ -261,6 +263,7 @@ $(BUILD_DIR)/images/%/$(DUMMY):
 	$(DBUILD) -f images/$*/Dockerfile \
 		--build-arg GO_VER=$(GO_VER) \
 		--build-arg GO_IMAGE=$(GO_IMAGE) \
+		--build-arg LIBOQS_IMAGE=$(LIBOQS_IMAGE) \
 		--build-arg UBUNTU_VER=$(UBUNTU_VER) \
 		--build-arg FABRIC_VER=$(FABRIC_VER) \
 		--build-arg TARGETARCH=$(ARCH) \
