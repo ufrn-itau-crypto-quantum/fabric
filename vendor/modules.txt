@@ -239,6 +239,7 @@ github.com/hyperledger/fabric-config/protolator/protoext/peerext
 github.com/hyperledger/fabric-lib-go/bccsp
 github.com/hyperledger/fabric-lib-go/bccsp/composite
 github.com/hyperledger/fabric-lib-go/bccsp/factory
+github.com/hyperledger/fabric-lib-go/bccsp/falcon
 github.com/hyperledger/fabric-lib-go/bccsp/pkcs11
 github.com/hyperledger/fabric-lib-go/bccsp/pkixext
 github.com/hyperledger/fabric-lib-go/bccsp/pkixext/pkixexttest
@@ -374,6 +375,9 @@ github.com/onsi/gomega/matchers/support/goraph/edge
 github.com/onsi/gomega/matchers/support/goraph/node
 github.com/onsi/gomega/matchers/support/goraph/util
 github.com/onsi/gomega/types
+# github.com/open-quantum-safe/liboqs-go v0.16.0
+## explicit; go 1.21
+github.com/open-quantum-safe/liboqs-go/oqs
 # github.com/opencontainers/go-digest v1.0.0
 ## explicit; go 1.13
 github.com/opencontainers/go-digest

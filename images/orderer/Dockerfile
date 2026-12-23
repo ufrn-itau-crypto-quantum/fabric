@@ -24,8 +24,11 @@
 # blockchain/src/go-tlsext, whose crypto/tls accepts registered signature schemes.
 ARG GO_VER
 ARG GO_IMAGE=golang:${GO_VER}
+# LIBOQS_IMAGE provides /opt/liboqs, the liboqs of the Falcon BCCSP, see blockchain/src/liboqs.
+ARG LIBOQS_IMAGE=liboqs:0.16.0
 ARG UBUNTU_VER
 FROM ${GO_IMAGE} AS go
+FROM ${LIBOQS_IMAGE} AS liboqs
 
 ARG UBUNTU_VER
 FROM ubuntu:${UBUNTU_VER} AS builder
@@ -40,10 +43,13 @@ RUN apt update && apt install -y \
     git \
     gcc \
     curl \
-    make
+    make \
+    pkg-config
 
 COPY --from=go /usr/local/go /usr/local/go
 ENV PATH="/usr/local/go/bin:$PATH" GOTOOLCHAIN=local
+COPY --from=liboqs /opt/liboqs /opt/liboqs
+ENV PKG_CONFIG_PATH=/opt/liboqs/lib/pkgconfig
 
 ADD . .
 
@@ -63,6 +69,9 @@ ARG FABRIC_VER
 # - https://github.com/golang/go/blob/go1.9.1/src/net/conf.go#L194-L275
 # - docker run --rm debian:stretch grep '^hosts:' /etc/nsswitch.conf
 RUN echo 'hosts: files dns' > /etc/nsswitch.conf
+
+COPY --from=liboqs /opt/liboqs/lib /opt/liboqs/lib
+RUN echo /opt/liboqs/lib > /etc/ld.so.conf.d/liboqs.conf && ldconfig
 
 ENV FABRIC_CFG_PATH=/etc/hyperledger/fabric
 ENV FABRIC_VER=${FABRIC_VER}
