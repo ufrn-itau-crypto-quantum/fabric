@@ -328,12 +328,12 @@ func (id *signingidentity) Sign(msg []byte) ([]byte, error) {
 }
 
 // signsFullMessage reports whether the key in use signs the message itself rather than a digest
-// of it. Ed25519, ML-DSA (FIPS 204), SLH-DSA (FIPS 205) and Composite do; ECDSA and RSA sign a
-// digest.
+// of it. Ed25519, ML-DSA (FIPS 204), SLH-DSA (FIPS 205), Composite and Falcon do; ECDSA and RSA
+// sign a digest.
 //
 // algo must be the algorithm of the key that signs. A hybrid certificate declares ECDSA in its
 // SubjectPublicKeyInfo while its identity signs with the alternative ML-DSA key. Go does not
-// know the Composite and SLH-DSA OIDs, so such a key is recognized from the certificate's
+// know the Composite, SLH-DSA and Falcon OIDs, so such a key is recognized from the certificate's
 // SubjectPublicKeyInfo through the pkixext registry instead.
 //
 // Passing a digest to an ML-DSA signer does not fail loudly: it produces a valid signature
